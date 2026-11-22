@@ -84,11 +84,11 @@
   .points span { color: var(--muted); font-size: .95rem; }
 
   /* more */
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 20px; }
   .card { padding: 26px; display: flex; flex-direction: column; }
   .card .feature-top { margin-bottom: 10px; }
   .card h3 { font-family: var(--mono); }
-  .card p { margin: 0; }
+  .card p { margin: 0; max-width: 68ch; }
   .card .meta { margin-top: auto; padding-top: 18px; }
   .also { margin-top: 22px; color: var(--muted); font-size: .95rem; }
 
@@ -207,16 +207,6 @@
              a Wi-Fi analyser that flags possible evil-twin access points, an iBeacon, and a receive-only
              detector that hops channels and counts deauthentication frames to spot an attack.</p>
           <ul class="meta"><li>C++</li><li>ESP32-C3</li><li>802.11</li><li>BLE</li></ul>
-        </article>
-        <article class="panel card">
-          <div class="feature-top">
-            <h3>vuln-lab</h3>
-            <a class="repo" href="https://github.com/subnetsmith/vuln-lab">repo →</a>
-          </div>
-          <p>A deliberately vulnerable Flask app and a scanner that finds its bugs, built to learn how
-             vulnerability scanners work. The scanner refuses anything that isn't a local address, and its web
-             UI checks the "I'm authorised" box on the server, so it can't be skipped with a scripted request.</p>
-          <ul class="meta"><li>Python</li><li>Flask</li><li>web security</li></ul>
         </article>
       </div>
       <p class="also">Also: <a href="https://github.com/mangodistro/charspy">charspy</a>, which finds hidden bidi overrides and
