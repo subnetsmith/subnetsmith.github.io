@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOUR NAME — security &amp; networking projects</title>
+<meta name="description" content="Computer Science student. Defensive security tools, network monitoring, and a homelab.">
+<style>
+  :root {
+    --paper: #f4f1ea; --ink: #1d1f1e; --muted: #5d625f; --rule: #d6d0c4;
+    --accent: #b4441c; --card: #fbfaf6;
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #161817; --ink: #e9e6df; --muted: #a2a69f; --rule: #2e322f; --accent: #f08a5d; --card: #1d201e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 24px 80px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  header h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .role { font-family: var(--mono); font-size: 0.95rem; color: var(--muted); margin: 0 0 20px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 20px 0 0; list-style: none; font-family: var(--mono); font-size: 0.9rem; }
+  h2 { font-family: var(--mono); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+       color: var(--muted); margin: 64px 0 20px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .project { background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+             padding: 20px 22px; margin: 0 0 16px; }
+  .project h3 { margin: 0; font-size: 1.15rem; }
+  .project h3 a { color: inherit; text-decoration: none; }
+  .project h3 a:hover { text-decoration: underline; }
+  .project p { margin: 8px 0 0; }
+  .tags { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+  .status { font-family: var(--mono); font-size: 0.75rem; border: 1px solid var(--rule); padding: 1px 6px; margin-left: 8px; vertical-align: 2px; color: var(--muted); }
+  .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 4px 24px; padding: 0; list-style: none; }
+  .tools li { padding: 8px 0; border-bottom: 1px dashed var(--rule); font-size: 0.92rem; }
+  .tools a { font-family: var(--mono); font-weight: 600; }
+  .tools span { color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+  .tools p { margin: 2px 0 0; color: var(--muted); }
+  footer { margin-top: 64px; font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>YOUR NAME</h1>
+    <p class="role">BSc Computer Science, Year 1 · Swansea University · security &amp; networking</p>
+    <p>I build defensive security tools and run a small homelab: a Raspberry Pi router with its own
+       firewall, DNS filtering and Wi-Fi, plus a rack of self-hosted services. Looking for a
+       summer&nbsp;2027 internship in security or networking.</p>
+    <ul class="links">
+      <li><a href="https://github.com/subnetsmith">github.com/subnetsmith</a></li>
+      <li><a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a></li>
+      <li><a href="CV_LINK">CV (PDF)</a></li>
+    </ul>
+  </header>
+
+  <section aria-labelledby="h-security">
+    <h2 id="h-security">Security &amp; networking</h2>
+
+    <article class="project">
+      <h3><a href="https://github.com/subnetsmith/iot-posture">iot-posture</a></h3>
+      <p>Finds the devices on a home network, audits them for common IoT weaknesses (Telnet, FTP,
+         plain-HTTP admin pages, anonymous MQTT) with a 0–100 risk score and a plain-English fix for each,
+         and learns each device's normal DNS traffic from Pi-hole so it can alert when one starts talking
+         somewhere new. Runs on a schedule on a Pi. Standard library only; nothing leaves the network.</p>
+      <p class="tags">Python · SQLite · Pi-hole · unit tests · private-range guard</p>
+    </article>
+
+    <article class="project">
+      <h3><a href="https://github.com/subnetsmith/vuln-lab">vuln-lab</a></h3>
+      <p>A deliberately vulnerable Flask app and a scanner that finds its bugs, built to learn how
+         vulnerability scanners work. The scanner refuses non-local targets, and its web UI enforces the
+         "I am authorised" check on the server, not only in the form.</p>
+      <p class="tags">Python · Flask · web security</p>
+    </article>
+
+    <article class="project">
+      <h3><a href="https://github.com/subnetsmith/seclab-suite">seclab-suite</a></h3>
+      <p>One launcher for lab work: port scanning, host discovery, packet sniffing, DNS recon, web and TLS
+         inspection, offline hash tools. Every network target goes through a scope allowlist and a rate
+         limiter, and every run writes a timestamped report. Optional modules degrade cleanly when their
+         library is missing.</p>
+      <p class="tags">Python · scapy · dnspython · scope guard · rate limiting</p>
+    </article>
+
+    <article class="project">
+      <h3><a href="https://github.com/subnetsmith/bleshark-nano">bleshark-nano firmware</a></h3>
+      <p>Custom firmware for an ESP32-C3 board with an OLED: BLE scanner with a watchlist, Wi-Fi analyser
+         that flags possible evil-twin access points, an iBeacon, and a receive-only deauth-attack
+         detector that hops channels and counts deauth/disassoc frames.</p>
+      <p class="tags">C++ · Arduino · ESP32-C3 · 802.11 · BLE</p>
+    </article>
+
+    <article class="project">
+      <h3><a href="https://github.com/subnetsmith/USBWatch">USBWatch + DeskLock</a></h3>
+      <p>For taking a laptop somewhere untrusted. USBWatch alerts when an unrecognised USB device appears and
+         scans new drives with Defender; DeskLock locks the machine and blocks new hardware while you are away.
+         No installs.</p>
+      <p class="tags">PowerShell · Windows device policy</p>
+    </article>
+
+    <article class="project">
+      <h3>Homelab</h3>
+      <p>A Raspberry Pi 4 runs as the network's gateway: NAT, DHCP and filtered DNS (Pi-hole), dual-band
+         Wi-Fi access points on one bridge, and an nftables input chain that drops everything unsolicited
+         from the upstream side. Firewall changes go in with an automatic timed rollback, are tested, then
+         committed. SSH is key-only. Behind it, a VLAN-capable managed PoE+ switch and a 10-bay server running
+         self-hosted GitLab, Nextcloud, Jellyfin, a camera NVR and Uptime Kuma, with remote access over
+         Cloudflare Tunnel rather than open ports.</p>
+      <p class="tags">Linux · nftables · Pi-hole · Cloudflare Tunnel</p>
+    </article>
+
+    <article class="project">
+      <h3>Shark Jack handheld <span class="status">in progress</span></h3>
+      <p>A pocket Raspberry Pi Zero 2 W with a 240×240 LCD and joystick, battery powered, running a Python
+         menu that launches payload scripts without a laptop. 3D-printed case designed in OpenSCAD.</p>
+      <p class="tags">Python · Raspberry Pi · SPI display · OpenSCAD</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="h-tools">
+    <h2 id="h-tools">Small command-line tools</h2>
+    <ul class="tools">
+      <li><a href="https://github.com/mangodistro/whichcrc">whichcrc</a> <span>Rust</span><p>Identify or solve the CRC behind captured checksums.</p></li>
+      <li><a href="https://github.com/mangodistro/charspy">charspy</a> <span>Java</span><p>Find bidi overrides, invisible characters and homoglyphs.</p></li>
+      <li><a href="https://github.com/mangodistro/gzheat">gzheat</a> <span>Go</span><p>Show what every byte of a gzip/deflate stream cost.</p></li>
+      <li><a href="https://github.com/mangodistro/bencat">bencat</a> <span>Go</span><p>Read bencode and .torrent files, infohash and magnet.</p></li>
+      <li><a href="https://github.com/mangodistro/padmap">padmap</a> <span>C</span><p>Where C struct members and padding land, per ABI.</p></li>
+      <li><a href="https://github.com/mangodistro/whittle">whittle</a> <span>Go</span><p>Delta-debug a failing input down to its smallest form.</p></li>
+      <li><a href="https://github.com/mangodistro/jpatch">jpatch</a> <span>JavaScript</span><p>JSON diff and patch (RFC 6902).</p></li>
+      <li><a href="https://github.com/mangodistro/boolmin">boolmin</a> <span>Go</span><p>Exact boolean minimisation, Karnaugh maps.</p></li>
+      <li><a href="https://github.com/mangodistro/exactly">exactly</a> <span>Ruby</span><p>What a floating-point number actually stores.</p></li>
+      <li><a href="https://github.com/mangodistro/cronwhen">cronwhen</a> <span>Python</span><p>Explain a cron line and its next run times.</p></li>
+      <li><a href="https://github.com/mangodistro/unalign">unalign</a> <span>Python</span><p>Turn aligned terminal output into CSV or JSON.</p></li>
+      <li><a href="https://github.com/mangodistro/rerail">rerail</a> <span>Rust</span><p>Regex railroad diagrams in the terminal.</p></li>
+    </ul>
+    <p><a href="https://github.com/mangodistro?tab=repositories">All repositories →</a></p>
+  </section>
+
+  <footer>
+    <p>Last updated November 2026.</p>
+  </footer>
+</main>
+</body>
+</html>
